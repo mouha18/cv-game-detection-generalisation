@@ -42,11 +42,20 @@ def main():
     rows = []
     for game in GAMES:
         d = df[df.game == game]
-        groups = np.array(sorted(d.group.unique())); rng.shuffle(groups)
-        test_groups, n = [], 0
-        for g in groups:                                     # fill test with whole sequences
-            if n >= N_TEST * 1.3: break
-            test_groups.append(g); n += (d.group == g).sum()
+        groups = np.array(sorted(d.group.unique()))
+        overall = d.tod.value_counts(normalize=True).reindex(["day", "night", "unk"], fill_value=0)
+        best, best_cost = None, 1e9
+        for _ in range(500):                                 # test = whole sequences whose day/night mix matches the game
+            order = rng.permutation(groups); chosen, n = [], 0
+            for g in order:
+                if n >= N_TEST * 1.3: break
+                chosen.append(g); n += (d.group == g).sum()
+            part = d[d.group.isin(chosen)]
+            mix = part.tod.value_counts(normalize=True).reindex(["day", "night", "unk"], fill_value=0)
+            cost = float((mix - overall).abs().sum()) + (10 if len(part) < N_TEST else 0)
+            if cost < best_cost:
+                best, best_cost = chosen, cost
+        test_groups = best
         te = d[d.group.isin(test_groups)]; tr = d[~d.group.isin(test_groups)]
         te = te.sample(min(N_TEST, len(te)), random_state=SEED)
         tr = tr.sample(FRAMES_PER_GAME - len(te), random_state=SEED)
@@ -60,10 +69,12 @@ def main():
     for img in sorted((vroot / "images").glob("*.jpg")):
         boxes = read_boxes(vroot / "labels" / (img.stem + ".txt"), keep={1})   # 1 = enemy
         if boxes:
-            write(img, boxes, SUB / "raw" / "valorant", f"valorant_{img.stem[:20]}_{len(rows)}")
-            rows.append(dict(name=img.stem, game="valorant", split="valorant", group="", tod="unk"))
+            name = f"valorant_{len(rows)}"
+            write(img, boxes, SUB / "raw" / "valorant", name)
+            rows.append(dict(name=name, game="valorant", split="valorant", group="", tod="unk"))
     out = pd.DataFrame(rows); out.to_csv(SUB / "subset.csv", index=False)
     print(out.groupby(["game", "split"]).size().unstack(fill_value=0).to_string())
+    print(pd.crosstab([out.game, out.split], out.tod, normalize="index").round(2).to_string())
     ig = out[out.game.isin(GAMES)]
     for game in GAMES:                                       # no sequence shared between train and test
         g = ig[ig.game == game]

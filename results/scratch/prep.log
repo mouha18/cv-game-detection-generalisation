@@ -1,0 +1,18 @@
+split     test  train  valorant
+game                           
+apex       300   1200         0
+cs2        300   1200         0
+marvel     300   1200         0
+rust       300   1200         0
+valorant     0      0       193
+tod                 day  night   unk
+game     split                      
+apex     test      0.41   0.01  0.58
+         train     0.41   0.00  0.59
+cs2      test      0.42   0.15  0.43
+         train     0.43   0.16  0.41
+marvel   test      0.27   0.26  0.47
+         train     0.41   0.10  0.49
+rust     test      1.00   0.00  0.00
+         train     1.00   0.00  0.00
+valorant valorant  0.00   0.00  1.00

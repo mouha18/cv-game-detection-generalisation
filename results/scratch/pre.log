@@ -1,0 +1,8 @@
+clahe 6193 images
+gray 6193 images
+histmatch_all 6193 images
+histmatch_ex_cs2 6193 images
+histmatch_ex_rust 6193 images
+histmatch_ex_marvel 6193 images
+histmatch_ex_apex 6193 images
+finished
