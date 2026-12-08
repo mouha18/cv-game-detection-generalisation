@@ -10,8 +10,8 @@ data/masks/ and an index (frame, game, box) in data/masks/frames.csv.
 Keys   left click: add vertex      right click or Z: undo vertex
        ENTER: save mask, next      S: skip frame (a replacement is NOT drawn; frame is dropped)
        R: clear polygon            Q: quit (progress is kept)
-Outline only the character inside the green box: head to feet, including weapon only if it is held
-by the character body and looks part of the silhouette. Be consistent across frames.
+Outline only the character inside the green box: head to feet, body only. Do NOT include held weapons
+(stop at the hand), matching what the detection boxes cover. Be consistent across frames.
 """
 import argparse, sys
 from pathlib import Path

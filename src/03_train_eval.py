@@ -82,7 +82,7 @@ def run(kind, cond, seed, epochs, tag=""):
     y = make_yaml(key, write_list(DATA / "yaml" / f"{key}_train.txt", tr), write_list(DATA / "yaml" / f"{key}_val.txt", val))
     t0 = time.time()
     model = YOLO(MODEL)
-    model.train(data=y, epochs=epochs, imgsz=IMGSZ, batch=BATCH, seed=seed, deterministic=False, workers=4,
+    model.train(data=y, epochs=epochs, imgsz=IMGSZ, batch=BATCH, seed=seed, deterministic=False, workers=2,
                 project=str(RUNS), name=key, exist_ok=True, patience=0, plots=False, verbose=False, amp=True)
     train_s = round(time.time() - t0)
     best = YOLO(str(RUNS / key / "weights" / "last.pt"))        # fixed epoch budget -> final weights, no early stop on val
