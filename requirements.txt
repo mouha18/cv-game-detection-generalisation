@@ -7,3 +7,4 @@ matplotlib
 scipy
 python-pptx
 reportlab
+tabulate

@@ -1,0 +1,13 @@
+kind,eval_game,subset,map50,n
+all,apex,day,0.62,124
+all,cs2,day,0.932,125
+all,cs2,night,0.915,45
+all,marvel,day,0.643,81
+all,marvel,night,0.798,78
+all,rust,day,0.655,300
+ex_apex,apex,day,0.528,124
+ex_cs2,cs2,day,0.752,125
+ex_cs2,cs2,night,0.787,45
+ex_marvel,marvel,day,0.433,81
+ex_marvel,marvel,night,0.376,78
+ex_rust,rust,day,0.291,300
