@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
-from config import DATA, RAW, SUB, SEED, GAMES, FRAMES_PER_GAME, IMGSZ
+from config import DATA, RAW, SUB, SEED, GAMES, FRAMES_PER_GAME, IMGSZ, is_hud_box
 
 N_TEST = 300
 
@@ -24,7 +24,8 @@ def read_boxes(label_path, keep=None):
     return out
 
 
-def write(img_path, boxes, dst_dir, name):
+def write(img_path, boxes, dst_dir, name, game=None):
+    boxes = [b for b in boxes if not is_hud_box(game, float(b[1]), float(b[2]))]
     (dst_dir / "images").mkdir(parents=True, exist_ok=True)
     (dst_dir / "labels").mkdir(parents=True, exist_ok=True)
     im = Image.open(img_path).convert("RGB")
@@ -63,7 +64,7 @@ def main():
             for r in part.itertuples():
                 lab = r.path.replace("/images/", "/labels/").rsplit(".jpg", 1)[0] + ".txt"
                 name = f"{game}_{r.uid}"
-                write(r.path, read_boxes(lab), SUB / "raw" / split, name)
+                write(r.path, read_boxes(lab), SUB / "raw" / split, name, game)
                 rows.append(dict(name=name, game=game, split=split, group=r.group, tod=r.tod))
     vroot = next((RAW / "valorant").rglob("data.yaml")).parent / "labeled data"
     for img in sorted((vroot / "images").glob("*.jpg")):

@@ -17,3 +17,9 @@ IMGSZ = 640
 EPOCHS = 20
 BATCH = 16
 MODEL = "yolo11n.pt"
+
+
+def is_hud_box(game, yc, w):
+    """Rust labels include inventory-hotbar icons (small boxes in the bottom HUD strip), not characters.
+    36% of the Rust boxes in the subset; the other games have under 1.2%. Dropped from train and test."""
+    return game == "rust" and yc > 0.88 and w < 0.06
