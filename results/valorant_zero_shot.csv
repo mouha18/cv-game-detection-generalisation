@@ -1,0 +1,5 @@
+condition,mean,std
+raw,0.5671,0.0621
+clahe,0.5356,0.051
+histmatch,0.5055,0.0307
+gray,0.5341,0.0309

@@ -1,0 +1,8 @@
+kind,game,name,gt,found,false_pos,iou
+detection,cs2,cs2_60869,2.0,0.0,7.0,
+detection,rust,rust_88590,2.0,0.0,6.0,
+detection,marvel,marvel_51084,5.0,0.0,3.0,
+detection,apex,apex_33094,2.0,0.0,2.0,
+segmentation,marvel,marvel_30192,,,,0.071
+segmentation,marvel,marvel_15469,,,,0.085
+segmentation,apex,apex_19211,,,,0.091
