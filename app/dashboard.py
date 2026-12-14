@@ -94,10 +94,17 @@ name, gts, hand = None, None, None
 if src == "Sample test frame":
     game = st.sidebar.selectbox("Game", GAMES, format_func=GN.get, index=2)
     fr = test_frames(); fr = fr[fr.game == game]
+    demo_p = RESULTS / "demo_frames.csv"
+    use_demo = st.sidebar.checkbox("Suggested frames (seen model finds all, held-out finds some)", value=demo_p.exists())
     only_hand = st.sidebar.checkbox("Only frames with my hand-drawn mask", value=False)
+    if use_demo and demo_p.exists():
+        fr = fr[fr.name.isin(pd.read_csv(demo_p).name)]
     if only_hand:
         fr = fr[fr.name.isin(hand_masks().index)]
-    k = st.sidebar.slider("Frame", 0, max(len(fr) - 1, 0), 0)
+    if fr.empty:
+        st.warning("No frame matches these filters.")
+        st.stop()
+    k = st.sidebar.slider("Frame", 0, len(fr) - 1, 0) if len(fr) > 1 else 0
     name = fr.iloc[k]["name"]
     img0 = cv2.imread(str(SUB / "raw" / "test" / "images" / f"{name}.jpg"))
     gts = gt_boxes(name, img0.shape)
